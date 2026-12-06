@@ -26,14 +26,6 @@
         "vitest": "catalog:",
       },
     },
-    "examples/vite-playground": {
-      "name": "@badag/vite-playground",
-      "devDependencies": {
-        "@badag/vite": "workspace:*",
-        "tsrs": "^7.1.0-beta.tsrs6",
-        "vite": "catalog:",
-      },
-    },
     "packages/core": {
       "name": "@badag/core",
       "dependencies": {
@@ -172,8 +164,6 @@
     "@badag/sdk": ["@badag/sdk@workspace:packages/sdk"],
 
     "@badag/vite": ["@badag/vite@workspace:packages/vite"],
-
-    "@badag/vite-playground": ["@badag/vite-playground@workspace:examples/vite-playground"],
 
     "@blazediff/core": ["@blazediff/core@1.10.0", "", {}, "sha512-AOQff0zgR7cGsZL+4E7hVkmujoPUpm0J9xzWGWZj5wCjd3gmxESXAPfKyuzs93VdpQNFhHlBhfOjrcZ+XTERtQ=="],
 

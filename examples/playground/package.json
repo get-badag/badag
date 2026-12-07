@@ -10,6 +10,11 @@
         "test": "vp test",
         "typecheck": "cf workers types && vp check --no-fmt --no-lint"
     },
+    "dependencies": {
+        "@badag/db-schema": "workspace:*",
+        "arktype": "^3.0.4",
+        "drizzle-orm": "^0.45.4"
+    },
     "devDependencies": {
         "@cloudflare/vite-plugin": "^2.0.0-rc.8",
         "@cloudflare/vitest-plugin": "^1.8.3",

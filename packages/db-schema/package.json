@@ -4,12 +4,15 @@
     "type": "module",
     "exports": {
         "./main-db": "./src/main-db/index.ts",
-        "./orchestrator-db": "./src/orchestrator-db/index.ts"
+        "./orchestrator-db": "./src/orchestrator-db/index.ts",
+        "./orchestrator-db/migrations": "./src/orchestrator-db/migrations/migrations.js"
     },
     "scripts": {
+        "regenerate:orchestrator-db": "rm -rf ./src/orchestrator-db/migrations && drizzle-kit generate --config=drizzle.orchestrator-db.config.ts",
         "typecheck": "tsrs --noEmit --fast"
     },
     "devDependencies": {
+        "drizzle-kit": "^0.31.11",
         "tsrs": "^7.1.0-beta.tsrs6"
     },
     "peerDependencies": {

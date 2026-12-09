@@ -17,7 +17,7 @@
       "name": "playground",
       "dependencies": {
         "@badag/db-schema": "workspace:*",
-        "@cffn/cffn": "^0.2.1",
+        "@cffn/cffn": "^0.2.2",
         "arktype": "^3.0.4",
         "drizzle-orm": "^0.45.4",
         "hono": "^5.0.0",
@@ -232,7 +232,7 @@
 
     "@blazediff/core": ["@blazediff/core@1.10.0", "", {}, "sha512-AOQff0zgR7cGsZL+4E7hVkmujoPUpm0J9xzWGWZj5wCjd3gmxESXAPfKyuzs93VdpQNFhHlBhfOjrcZ+XTERtQ=="],
 
-    "@cffn/cffn": ["@cffn/cffn@0.2.1", "", { "dependencies": { "@cloudflare/dynamic-workflows": "^0.1.1" } }, "sha512-SM4x0mKQEyZEUNPDQF1/BU4kSEvqA/oc5W/wNFSGignnboPjQnRcYonLKrp8YwGuGgm0L7WVXzJycBU1G6fzCw=="],
+    "@cffn/cffn": ["@cffn/cffn@0.2.2", "", { "peerDependencies": { "@cloudflare/dynamic-workflows": "^0.1.1" }, "optionalPeers": ["@cloudflare/dynamic-workflows"] }, "sha512-KetJCLc9tdDZwvDsvg7t+e6Q63qRY6BFkwLw2ebY6yoBN2TByS0EG8iCtcqqF0thVlWNcQqao4XwMOeYx1aDmQ=="],
 
     "@clack/core": ["@clack/core@1.6.0", "", { "dependencies": { "fast-string-width": "^3.0.2", "fast-wrap-ansi": "^0.2.0", "sisteransi": "^2.0.0" } }, "sha512-4GZynIB2IIe431odxesswvWTCP6orvqd6e2b07b3VFWBQRqUqIHc/EPIZwFoKS692QBp+ooPuXKaJV8g4kXuYA=="],
 
@@ -241,8 +241,6 @@
     "@cloudflare/build-output-utils": ["@cloudflare/build-output-utils@1.0.0-rc.6", "", { "dependencies": { "@cloudflare/config": "1.0.0-rc.5" } }, "sha512-76HLkywpc/bIuWhY8nmNzy1pcLHCeK3p8SC6wdAtB1MYcbJK9fp+E2O+vwh4TcqWUJZJ9mNnMOxulF1zbHL5LA=="],
 
     "@cloudflare/config": ["@cloudflare/config@1.0.0-rc.5", "", { "dependencies": { "zod": "4.6.6" } }, "sha512-EJGL1OqAj4NZpAscupy8i+tOcYpjJI0WPCg3rAytBHKoV+DtrrOVgZZIq52fDj7k99AAdrw+J5KjPJYVfluKMg=="],
-
-    "@cloudflare/dynamic-workflows": ["@cloudflare/dynamic-workflows@0.1.1", "", {}, "sha512-sVomQI/cCOHr/Tu/qefnpECctG38ayrePxsUJm8UqllV1HCX9hQ1EW0cFo4HCdU+avQsPVfPiknnlk0oRySlig=="],
 
     "@cloudflare/runtime-types": ["@cloudflare/runtime-types@0.1.36", "", { "dependencies": { "miniflare": "5.20261127.1-beta", "workerd": "1.20261127.1" } }, "sha512-I3HSTmvL5T1ZLKTdCH6+T4qnOCMWHeS4C6DZbUd2daNEBgrn+R9ivvHHIuBCMdfebv4ymIfsDoeg0EzNWZeZvQ=="],
 

@@ -1,15 +1,18 @@
 # Playground
 
-Cloudflare Workers playground built with the [`cf` CLI](https://developers.cloudflare.com/cf/).
+Cloudflare Workers playground built with the [`cf` CLI](https://developers.cloudflare.com/cf/), using [`@cffn/cffn`](https://www.npmjs.com/package/@cffn/cffn) for the Durable Object and Worker entrypoints.
 
 ## Durable Object orchestration
 
-`src/orchestrator.ts` defines a native Cloudflare `DurableObject` named `Orchestrator`. It uses `drizzle-orm/durable-sqlite` over `ctx.storage.sql`, with the schema and migrations from `@badag/db-schema`:
+`src/orchestrator.ts` defines `Orchestrator` with `defineDurableObject` from `@cffn/cffn` instead of a hand-written `DurableObject` subclass:
 
-- `@badag/db-schema/orchestrator-db` supplies the Drizzle schema.
-- `@badag/db-schema/orchestrator-db/migrations` supplies the journal and SQL; `migrate()` from `drizzle-orm/durable-sqlite/migrator` applies them in the constructor under `blockConcurrencyWhile`.
+- `vars` is a factory returning the Drizzle database handle over `state.storage`, because that handle is not structured-cloneable.
+- `init` applies the migrations from `@badag/db-schema/orchestrator-db/migrations` inside `blockConcurrencyWhile` before any RPC method runs.
+- `methods` exposes `listTasks`, `createTask`, and `updateTaskStatus` as typed RPC handlers. `ctx` is injected by the compiled class, so callers only pass data.
 
-`src/index.ts` forwards `/tasks*` to a single named instance (`idFromName("orchestrator")`). There is no RivetKit dependency.
+`@badag/db-schema/orchestrator-db` supplies the Drizzle schema and `@badag/db-schema/orchestrator-db/migrations` supplies the journal and SQL.
+
+`src/index.ts` re-exports `Orchestrator` for the binding and `src/worker.ts` as the default export. `src/worker.ts` builds a Hono v5 app with `createFactory` and `defineHandler`: arktype validates the query and JSON body, and the validated values reach the handler as typed arguments. It then calls the Durable Object over RPC with `getDoStub` (one named instance, `idFromName("orchestrator")`).
 
 `vite.config.ts` maps Drizzle's `.sql` migration imports to modules exporting the SQL text, since Vite would otherwise emit them as asset URLs.
 

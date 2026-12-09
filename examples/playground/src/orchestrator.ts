@@ -1,119 +1,71 @@
-import { constants, schema } from "@badag/db-schema/orchestrator-db";
+import { schema } from "@badag/db-schema/orchestrator-db";
+import type { constants } from "@badag/db-schema/orchestrator-db";
 import migrations from "@badag/db-schema/orchestrator-db/migrations";
-import { type } from "arktype";
-import { DurableObject } from "cloudflare:workers";
+import { defineDurableObject } from "@cffn/cffn";
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/durable-sqlite";
 import type { DrizzleSqliteDODatabase } from "drizzle-orm/durable-sqlite";
 import { migrate } from "drizzle-orm/durable-sqlite/migrator";
 
-const createTaskRequestSchema = type({
-    dagRunId: "number.integer",
-    taskKey: type("string")
-        .atLeastLength(1)
-        .atMostLength(constants.TASK_KEY_MAX_LENGTH),
-    "input?": "Record<string, unknown>",
-});
+import type { Env } from "./env.ts";
 
-const updateTaskStatusRequestSchema = type({
-    id: "number.integer",
-    status: type.enumerated(...constants.LIST_TASK_EXECUTION_STATUS),
-});
-
-async function readJson(request: Request): Promise<unknown> {
-    try {
-        return await request.json();
-    } catch {
-        return undefined;
-    }
+export interface CreateTaskRequest {
+    readonly dagRunId: number;
+    readonly taskKey: string;
+    readonly input?: Record<string, unknown>;
 }
 
-export class Orchestrator extends DurableObject<Env> {
-    #db: DrizzleSqliteDODatabase<typeof schema>;
+export interface UpdateTaskStatusRequest {
+    readonly id: number;
+    readonly status: (typeof constants.LIST_TASK_EXECUTION_STATUS)[number];
+}
 
-    constructor(ctx: DurableObjectState, env: Env) {
-        super(ctx, env);
-        this.#db = drizzle(ctx.storage, { schema });
+interface OrchestratorVars {
+    readonly db: DrizzleSqliteDODatabase<typeof schema>;
+}
 
-        ctx.blockConcurrencyWhile(async () => {
-            await migrate(this.#db, migrations);
-        });
-    }
+export const Orchestrator = defineDurableObject({
+    // A Drizzle handle is not structured-cloneable, so it uses the factory
+    // form instead of a plain `vars` value.
+    vars: (state, _env: Env): OrchestratorVars => ({
+        db: drizzle(state.storage, { schema }),
+    }),
 
-    async fetch(request: Request): Promise<Response> {
-        const url = new URL(request.url);
+    // Runs inside `blockConcurrencyWhile` before any RPC method.
+    init: async (ctx) => {
+        await migrate(ctx.vars.db, migrations);
+    },
 
-        if (url.pathname === "/tasks") {
-            return this.#handleTasks(request, url);
-        }
-
-        if (url.pathname === "/tasks/status") {
-            return this.#handleTaskStatus(request);
-        }
-
-        return Response.json({ error: "Not found" }, { status: 404 });
-    }
-
-    async #handleTasks(request: Request, url: URL): Promise<Response> {
-        if (request.method === "GET") {
-            const raw = url.searchParams.get("dagRunId");
-            const dagRunId = raw === null ? Number.NaN : Number(raw);
-
-            if (!Number.isInteger(dagRunId)) {
-                return Response.json(
-                    { error: "dagRunId must be an integer" },
-                    { status: 400 }
-                );
-            }
-
-            const rows = await this.#db
+    methods: {
+        async listTasks(ctx, dagRunId: number) {
+            return await ctx.vars.db
                 .select()
                 .from(schema.taskExecutions)
                 .where(eq(schema.taskExecutions.dagRunId, dagRunId))
                 .orderBy(schema.taskExecutions.id);
+        },
 
-            return Response.json(rows);
-        }
+        async createTask(ctx, request: CreateTaskRequest) {
+            const [row] = await ctx.vars.db
+                .insert(schema.taskExecutions)
+                .values({
+                    dagRunId: request.dagRunId,
+                    taskKey: request.taskKey,
+                    input: request.input,
+                })
+                .returning();
 
-        if (request.method !== "POST") {
-            return new Response("Method Not Allowed", { status: 405 });
-        }
+            return row;
+        },
 
-        const parsed = createTaskRequestSchema(await readJson(request));
+        async updateTaskStatus(ctx, request: UpdateTaskStatusRequest) {
+            const [row] = await ctx.vars.db
+                .update(schema.taskExecutions)
+                .set({ status: request.status, updatedAt: new Date() })
+                .where(eq(schema.taskExecutions.id, request.id))
+                .returning();
 
-        if (parsed instanceof type.errors) {
-            return Response.json({ error: parsed.summary }, { status: 400 });
-        }
-
-        const [row] = await this.#db
-            .insert(schema.taskExecutions)
-            .values({
-                dagRunId: parsed.dagRunId,
-                taskKey: parsed.taskKey,
-                input: parsed.input,
-            })
-            .returning();
-
-        return Response.json(row, { status: 201 });
-    }
-
-    async #handleTaskStatus(request: Request): Promise<Response> {
-        if (request.method !== "POST") {
-            return new Response("Method Not Allowed", { status: 405 });
-        }
-
-        const parsed = updateTaskStatusRequestSchema(await readJson(request));
-
-        if (parsed instanceof type.errors) {
-            return Response.json({ error: parsed.summary }, { status: 400 });
-        }
-
-        const [row] = await this.#db
-            .update(schema.taskExecutions)
-            .set({ status: parsed.status, updatedAt: new Date() })
-            .where(eq(schema.taskExecutions.id, parsed.id))
-            .returning();
-
-        return Response.json(row);
-    }
-}
+            return row;
+        },
+    },
+});

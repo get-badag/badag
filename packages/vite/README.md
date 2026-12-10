@@ -18,11 +18,11 @@ The plugin set is currently empty: the dashboard, API, and DAG discovery plugins
 ## Install
 
 ```sh
-bun add -d @badag/vite
+pnpm add -d @badag/vite
 ```
 
 `vite` is a peer dependency (`^8.0.0`). ESM-only, ships declaration files.
 
 ## Build
 
-`@badag/vite` is a Bun workspace package bundled with Vite+ (`vp pack`). `bun run build` bundles `src/index.ts` and its declaration file. `bun run typecheck` checks the source.
+`@badag/vite` is a pnpm workspace package bundled with Vite+ (`vp pack`). `pnpm run build` bundles `src/index.ts` and its declaration file. `pnpm run typecheck` checks the source.

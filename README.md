@@ -24,7 +24,7 @@ Badag is a TypeScript SDK for authoring task graphs. The first dialect is Airflo
 ## Install
 
 ```sh
-bun add @badag/sdk
+pnpm add @badag/sdk
 ```
 
 ESM-only and ships declaration files. The public surface is authoring-only: `dag`, the Airflow presets, and trigger-rule constants.

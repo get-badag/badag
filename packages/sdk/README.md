@@ -5,7 +5,7 @@ Thin Airflow authoring API for Badag. `dag` returns a logical DAG definition; it
 ## Install
 
 ```sh
-bun add @badag/sdk
+pnpm add @badag/sdk
 ```
 
 ESM-only, ships declaration files.
@@ -93,7 +93,7 @@ The SDK does not register tasks, parse expressions, validate, check findings, co
 ## Development
 
 ```sh
-bun run build
-bun run test
-bun run typecheck
+pnpm run build
+pnpm run test
+pnpm run typecheck
 ```

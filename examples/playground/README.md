@@ -42,7 +42,7 @@ Statuses are the orchestrator-db lifecycle values (`pending`, `queued`, `running
 
 ```sh
 cd examples/playground
-bun run dev
+pnpm run dev
 ```
 
 Then:

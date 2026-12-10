@@ -11,7 +11,7 @@
     "scripts": {
         "regenerate:main-db": "rm -rf ./src/main-db/migrations && drizzle-kit generate --config=drizzle.main-db.config.ts",
         "regenerate:orchestrator-db": "rm -rf ./src/orchestrator-db/migrations && drizzle-kit generate --config=drizzle.orchestrator-db.config.ts",
-        "regenerate": "bun regenerate:main-db && bun regenerate:orchestrator-db",
+        "regenerate": "pnpm run regenerate:main-db && pnpm run regenerate:orchestrator-db",
         "typecheck": "tsrs --noEmit --fast"
     },
     "devDependencies": {

@@ -1,0 +1,17 @@
+packages:
+    - packages/*
+    - examples/*
+    - "!**/fixtures/**"
+
+catalog:
+    vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
+    vite-plus: 1.8.0
+    vitest: 5.1.1
+
+minimumReleaseAgeExclude:
+    - "@cffn/cffn@0.2.2"
+
+allowBuilds:
+    cbor-extract: true
+    esbuild: true
+    workerd: true

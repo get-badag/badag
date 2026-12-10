@@ -14,7 +14,7 @@ Single-context: one `GLOSSARY.md` at the repo root plus `docs/adr/`. See `docs/a
 
 ## Vite+
 
-Vite+ (`vp`) is the unified toolchain. Built-ins run in the current package (`vp dev`, `vp build`, `vp test`, `vp pack`, `vp check`). Run workspace scripts from the root with `bun run` (for example `bun run build` runs the Vite Task graph recursively).
+Vite+ (`vp`) is the unified toolchain. Built-ins run in the current package (`vp dev`, `vp build`, `vp test`, `vp pack`, `vp check`). Run workspace scripts from the root with `pnpm run` (for example `pnpm run build` runs the Vite Task graph recursively).
 
 ## Cloudflare
 
@@ -32,7 +32,7 @@ This project uses **Ultracite**, a zero-config preset that enforces strict code 
 - **Fix format and lint**: `vp check --fix`
 - **Run tests**: `vp test run`
 
-Oxlint + Oxfmt run through Vite+ with the Ultracite preset configured in the root `vite.config.ts`. Type checking runs per package with `tsrs`; `bun run typecheck` covers all of them.
+Oxlint + Oxfmt run through Vite+ with the Ultracite preset configured in the root `vite.config.ts`. Type checking runs per package with `tsrs`; `pnpm run typecheck` covers all of them.
 
 ---
 
@@ -148,7 +148,7 @@ Oxlint + Oxfmt will catch most mechanical issues automatically. Focus your atten
 
 ---
 
-Most formatting and common issues are automatically fixed by Oxlint + Oxfmt. Run `bunx ultracite fix` before committing to ensure compliance.
+Most formatting and common issues are automatically fixed by Oxlint + Oxfmt. Run `pnpm exec ultracite fix` before committing to ensure compliance.
 
 <!--VITE PLUS START-->
 

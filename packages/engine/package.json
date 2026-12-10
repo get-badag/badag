@@ -15,7 +15,7 @@
         "build": "vp build",
         "pack": "vp pack",
         "preview": "vp preview",
-        "deploy": "bun run build && cf deploy"
+        "deploy": "pnpm run build && cf deploy"
     },
     "dependencies": {
         "@badag/db-schema": "workspace:*",
@@ -42,13 +42,5 @@
         "typescript": "^7.1.1-rc",
         "vite": "catalog:",
         "vite-plus": "catalog:"
-    },
-    "pnpm": {
-        "onlyBuiltDependencies": [
-            "esbuild",
-            "lightningcss",
-            "sharp",
-            "workerd"
-        ]
     }
 }

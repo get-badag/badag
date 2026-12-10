@@ -18,6 +18,7 @@ const ignorePatterns = [
     "**/routeTree.gen.ts",
     "**/skills-lock.json",
     "**/docs/**",
+    "AGENTS.md",
     ...(core.ignorePatterns ?? []),
 ];
 

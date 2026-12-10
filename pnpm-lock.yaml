@@ -198,7 +198,7 @@ importers:
         specifier: ^0.2.5
         version: 0.2.5
       tsrs:
-        specifier: ^7.1.0-beta.tsrs9
+        specifier: ^7.1.0-rc.2
         version: 7.1.0-rc.2
       typescript:
         specifier: rc

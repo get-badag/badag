@@ -3,20 +3,12 @@
     "private": true,
     "type": "module",
     "exports": {
-        "./main-db": {
-            "types": "./dist/main-db.d.mts",
-            "import": "./dist/main-db.mjs"
-        },
-        "./orchestrator-db": {
-            "types": "./dist/orchestrator-db.d.mts",
-            "import": "./dist/orchestrator-db.mjs"
-        },
-        "./main-db/migrations": "./dist/main-db/migrations.mjs",
-        "./orchestrator-db/migrations": "./dist/orchestrator-db/migrations.mjs"
+        "./main-db": "./src/main-db/index.ts",
+        "./orchestrator-db": "./src/orchestrator-db/index.ts",
+        "./main-db/migrations": "./src/main-db/migrations/migrations.ts",
+        "./orchestrator-db/migrations": "./src/orchestrator-db/migrations/migrations.ts"
     },
     "scripts": {
-        "build": "vp pack",
-        "dev": "vp pack --watch",
         "generate:main-db": "drizzle-kit generate --config=drizzle.main-db.config.ts && mv ./src/main-db/migrations/migrations.js ./src/main-db/migrations/migrations.ts",
         "generate:orchestrator-db": "drizzle-kit generate --config=drizzle.orchestrator-db.config.ts && mv ./src/orchestrator-db/migrations/migrations.js ./src/orchestrator-db/migrations/migrations.ts",
         "generate": "vp run generate:main-db && vp run generate:orchestrator-db",

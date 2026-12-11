@@ -346,6 +346,9 @@ importers:
       cf:
         specifier: ^1.0.0-rc.7
         version: 1.0.0(@types/node@22.20.7)
+      tsrs:
+        specifier: ^7.1.0-rc.3
+        version: 7.1.0-rc.3
       typescript:
         specifier: ^7.1.1-rc
         version: 7.1.1-rc

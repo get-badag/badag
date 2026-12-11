@@ -20,7 +20,8 @@ export default defineConfig(async () => ({
 
     pack: {
         entry: ["./src/index.ts"],
-        dts: { generator: "oxc" },
+        generator: "tsgo",
+        tsgo: { path: "./node_modules/tsrs/bin/tsrs" },
         exports: true,
     },
 }));

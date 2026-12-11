@@ -1,6 +1,18 @@
 {
     "name": "badag",
     "private": true,
+    "workspaces": {
+        "packages": [
+            "packages/*",
+            "examples/*",
+            "!**/fixtures/**"
+        ],
+        "catalog": {
+            "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+            "vite-plus": "1.8.0",
+            "vitest": "5.1.1"
+        }
+    },
     "type": "module",
     "scripts": {
         "build": "vp run --cache -r build",
@@ -12,7 +24,7 @@
     },
     "devDependencies": {
         "@shadcn/lint": "^0.2.5",
-        "tsrs": "^7.1.0-beta.tsrs9",
+        "tsrs": "^7.1.0-rc.2",
         "typescript": "rc",
         "ultracite": "8.3.1",
         "vite": "catalog:",

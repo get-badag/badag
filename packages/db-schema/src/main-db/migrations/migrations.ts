@@ -1,5 +1,5 @@
 import journal from './meta/_journal.json';
-import m0000 from './0000_redundant_pet_avengers.sql';
+import m0000 from './0000_motionless_lorna_dane.sql';
 
   export default {
     journal,

@@ -1,5 +1,11 @@
 # @badag/runtime
 
+## 0.0.3
+
+### Patch Changes
+
+- [#55](https://github.com/get-badag/badag/pull/55) [`a353b68`](https://github.com/get-badag/badag/commit/a353b68badd7bdc7260a6030d34a46ad587737c0) Thanks [@RayhanHamada](https://github.com/RayhanHamada)! - Update `@cffn/cffn` to `^0.4.1`.
+
 ## 0.0.2
 
 ### Patch Changes
